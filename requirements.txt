@@ -1,0 +1,3 @@
+# Expected for version 1. Confirm and pin versions once the tool is built.
+numpy
+matplotlib
