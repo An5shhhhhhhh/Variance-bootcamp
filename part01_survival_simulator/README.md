@@ -1,6 +1,6 @@
 # Prop Survival Simulator
 
-Part 1: You NEED to Learn How to Lose · 
+Part 1: You NEED to Learn How to Lose 
 
 ## The question
 
@@ -8,7 +8,7 @@ Part 1: You NEED to Learn How to Lose ·
 
 The tool makes up many sequences of trades, applies the account's profit target and drawdown limit to each, and counts how they end. It uses synthetic trades only.
 
-## One command, one chart
+## The command and chart
 
 Run this from this folder, after the [quick start](../README.md#quick-start):
 
@@ -34,7 +34,7 @@ Each chart is a 1920×1080 PNG saved to `output/`, with its assumptions printed 
 
 `python run.py --chart all` saves all five.
 
-Other flags still apply. For example, the gap between $200 and $400 risk is small at a 50% win rate and much larger at 55%:
+Other flags still apply. eg, the gap between $200 and $400 risk is small at a 50% win rate and much larger at 55%:
 
 ```bash
 python run.py --chart risk --win-rate 0.55
