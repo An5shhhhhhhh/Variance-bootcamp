@@ -21,7 +21,7 @@ Not a strategy course, I sell no signals.
 The simulator is **not built yet**. These steps only set up the project.
 
 ```bash
-git clone https://github.com/[GITHUB_USERNAME]/acks-bootcamp.git
+git clone https://github.com/[GITHUB_USERNAME]/Variance-bootcamp.git
 cd acks-bootcamp
 python -m venv .venv
 source .venv/bin/activate    # Windows: .venv\Scripts\activate
