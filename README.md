@@ -1,4 +1,4 @@
-# Varriance Bootcamp
+# Variance Bootcamp
 
 Free quantitative videos and small tools to help futures prop traders apply a strategy consistently.
 
@@ -14,18 +14,21 @@ Not a strategy course, I sell no signals.
 
 | Video | Tool | Status | Links |
 |---|---|---|---|
-| Part 1: You NEED to Learn How to Lose | Prop Survival Simulator | Tool not built yet | Video: [VIDEO LINK]<br>[Tool docs](part01_survival_simulator/README.md) |
+| Part 1: You NEED to Learn How to Lose | Prop Survival Simulator | Ready | Video: [VIDEO LINK]<br>[Tool docs](part01_survival_simulator/README.md) |
 
 ## Quick start
 
-The simulator is **not built yet**. These steps only set up the project.
+You need Python 3.
 
 ```bash
-git clone https://github.com/[GITHUB_USERNAME]/Variance-bootcamp.git
-cd acks-bootcamp
-python -m venv .venv
+git clone https://github.com/An5shhhhhhhh/Variance-bootcamp.git
+cd Variance-bootcamp
+python3 -m venv .venv
 source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cd part01_survival_simulator
+python run.py                # print results
+python run.py --chart all    # save the charts to output/
 ```
 
 ## Disclaimer

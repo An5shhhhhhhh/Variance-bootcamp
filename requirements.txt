@@ -1,3 +1,4 @@
-# Expected for version 1. Confirm and pin versions once the tool is built.
+# Tested with Python 3.14.5, numpy 2.6.0, matplotlib 3.11.2, pytest 9.2.0
 numpy
 matplotlib
+pytest
