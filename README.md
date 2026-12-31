@@ -1,4 +1,4 @@
-# Ack's Bootcamp
+# Varriance Bootcamp
 
 Free quantitative videos and small tools to help futures prop traders apply a strategy consistently.
 
@@ -8,7 +8,7 @@ Free quantitative videos and small tools to help futures prop traders apply a st
 * You already have a strategy
 * You struggle to apply it the same way every time
 
-Not a strategy course. No signals.
+Not a strategy course, I sell no signals.
 
 ## Videos and tools
 
