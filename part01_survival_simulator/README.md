@@ -16,7 +16,7 @@ Run this from this folder, after the [quick start](../README.md#quick-start):
 python run.py --chart equity
 ```
 
-![40 sample accounts with a 50% win rate and $200 risk: each line runs until it reaches +$3,000 or -$2,000](assets/sample_chart.png)
+![40 sample accounts with a 55% win rate and $400 risk: each line runs until it reaches +$3,000 or -$2,000](assets/sample_chart.png)
 
 The defaults are an example, not a recommendation.
 
@@ -34,10 +34,10 @@ Each chart is a 1920×1080 PNG saved to `output/`, with its assumptions printed 
 
 `python run.py --chart all` saves all five.
 
-Other flags still apply. eg, the gap between $200 and $400 risk is small at a 50% win rate and much larger at 55%:
+
 
 ```bash
-python run.py --chart risk --win-rate 0.55
+python run.py --chart risk --win-rate 0.5
 ```
 
 Charts with the same name are overwritten.
@@ -47,10 +47,10 @@ Charts with the same name are overwritten.
 | Flag | Meaning | Default |
 |---|---|---|
 | `--model` | `independent` or `markov` | `independent` |
-| `--win-rate` | Share of trades that win, 0 to 1 (independent model only) | 0.5 |
+| `--win-rate` | Share of trades that win, 0 to 1 (independent model only) | 0.55 |
 | `--avg-win` | Size of every win, in R | 1 |
 | `--avg-loss` | Size of every loss, in R, as a positive number | 1 |
-| `--risk` | Dollars equal to 1R | 200 |
+| `--risk` | Dollars equal to 1R | 400 |
 | `--target` | Profit needed to pass, in dollars | 3000 |
 | `--drawdown` | Most you can lose from the starting balance, in dollars | 2000 |
 | `--max-trades` | Trades before a path stops | No cap |

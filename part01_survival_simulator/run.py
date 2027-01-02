@@ -31,10 +31,10 @@ def parse_args(argv=None):
                     "Synthetic trades only.")
     add = parser.add_argument
     add("--model", choices=("independent", "markov"), help="default: independent")
-    add("--win-rate", type=float, help="0 to 1, independent model (default 0.5)")
+    add("--win-rate", type=float, help="0 to 1, independent model (default 0.55)")
     add("--avg-win", type=float, help="win size in R (default 1)")
     add("--avg-loss", type=float, help="loss size in R, positive (default 1)")
-    add("--risk", type=float, help="dollars equal to 1R (default 200)")
+    add("--risk", type=float, help="dollars equal to 1R (default 400)")
     add("--target", type=float, help="profit target in dollars (default 3000)")
     add("--drawdown", type=float, help="static drawdown in dollars (default 2000)")
     add("--max-trades", type=int, help="trade cap (default: none)")

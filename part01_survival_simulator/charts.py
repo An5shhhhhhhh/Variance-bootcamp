@@ -7,6 +7,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, MaxNLocator, PercentFormatter
 
@@ -26,12 +27,19 @@ from stats import markov_long_run_win_rate, streak_distribution
 
 OUTPUT_DIR = Path(__file__).parent / "output"
 
+# Fonts ship with the project (SIL Open Font License), so charts look the same
+# on any machine.
+FONT_DIR = Path(__file__).parent / "assets" / "fonts"
+TITLE_FONT = FONT_DIR / "Newsreader72pt-Italic.ttf"
+BODY_FONT = FONT_DIR / "OpenSauceSans-Light.ttf"
+font_manager.fontManager.addfont(BODY_FONT)
+
 SURFACE = "#ffffff"
 TEXT = "#191919"
 MUTED = "#666666"
 GRID = "#e6e6e6"
-BLUE = "#257de0"    # pass
-ORANGE = "#f47230"  # breach
+BLUE = "#276dd4"    # pass
+ORANGE = "#BA4545"  # breach
 GRAY = "#b5b5b5"    # unresolved
 
 OUTCOMES = [(PASS, "Pass", BLUE), (BREACH, "Breach", ORANGE),
@@ -39,6 +47,9 @@ OUTCOMES = [(PASS, "Pass", BLUE), (BREACH, "Breach", ORANGE),
 
 # 19.2 x 10.8 inches at 100 dpi is 1920 x 1080.
 STYLE = {
+    "font.family": font_manager.FontProperties(fname=BODY_FONT).get_name(),
+    "font.weight": 300,
+    "axes.labelweight": 300,
     "font.size": 24,
     "text.parse_math": False,  # "$" means dollars, not maths
     "text.color": TEXT,
@@ -70,7 +81,8 @@ def _account(rules, risk=True):
 
 def _figure(title, subtitle, footer):
     fig, ax = plt.subplots(figsize=(19.2, 10.8), dpi=100)
-    fig.text(0.04, 0.945, title, fontsize=42, fontweight="bold")
+    fig.text(0.04, 0.945, title,
+             fontproperties=font_manager.FontProperties(fname=TITLE_FONT, size=46))
     fig.text(0.04, 0.89, subtitle, fontsize=26, color=MUTED)
     fig.text(0.04, 0.03, "\n".join(footer), fontsize=20, color=MUTED, linespacing=1.5)
     for side in ("top", "right"):
@@ -96,7 +108,7 @@ def equity_chart(model, rules, n_paths, seed, n_curves=40):
     curves, outcomes = sample_curves(model, rules, n_curves, seed)
     with plt.rc_context(STYLE):
         fig, ax = _figure(
-            f"{n_curves} sample accounts, same rules",
+            f"{n_curves} sample accounts with the same rules",
             f"{_describe(model)}, ${rules.risk:,.0f} risk per trade",
             _footer(_account(rules), n_paths, seed))
         fig.subplots_adjust(left=0.09, right=0.84, top=0.79, bottom=0.21)
@@ -146,7 +158,7 @@ def _outcome_bars(name, title, subtitle, footer, rows):
                         edgecolor=SURFACE, linewidth=2)
                 if rate >= 0.07:
                     ax.text(left + rate / 2, y, f"{rate:.1%}", ha="center",
-                            va="center", fontsize=34, fontweight="bold", color=TEXT)
+                            va="center", fontsize=34, color=TEXT)
                 left += rate
         ax.set_yticks(range(len(rows)), [label for label, _ in rows], fontsize=30)
         ax.tick_params(axis="y", length=0, labelcolor=TEXT)
@@ -171,7 +183,7 @@ def win_rate_chart(rules, n_paths, seed):
              simulate(IndependentModel(p), rules, n_paths, seed))
             for p in (0.45, 0.50, 0.55)]
     return _outcome_bars(
-        "win_rate", "Same rules, three win rates",
+        "win_rate", "Same rules that lead to three win rates",
         f"Independent trades, equal win and loss, ${rules.risk:,.0f} risk per trade",
         _footer(_account(rules), n_paths, seed), rows)
 
