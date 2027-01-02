@@ -139,13 +139,12 @@ def equity_chart(model, rules, n_paths, seed, n_curves=40):
         return _save(fig, "equity_curves")
 
 def one_curve(model, rules, n_paths, seed, n_curves=1):
-    result = simulate(model, rules, n_paths, seed)
     curves, outcomes = sample_curves(model, rules, n_curves, seed)
     with plt.rc_context(STYLE):
         fig, ax = _figure(
             f"one sample account with the same rules",
             f"{_describe(model)}, ${rules.risk:,.0f} risk per trade",
-            _footer(_account(rules), n_paths, seed))
+            _footer(_account(rules), n_curves, seed))
         fig.subplots_adjust(left=0.09, right=0.84, top=0.79, bottom=0.21)
         colors = {code: color for code, _, color in OUTCOMES}
         for curve, outcome in zip(curves, outcomes):
@@ -162,8 +161,7 @@ def one_curve(model, rules, n_paths, seed, n_curves=1):
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _money(v)))
         ax.grid(axis="y", color=GRID)
         ax.set_xlim(left=0)
-        fig.text(0.96, 0.835, f"Rates from all {n_paths:,} paths", ha="right",
-                 fontsize=20, color=MUTED)
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
         return _save(fig, "single_curve")
 
 

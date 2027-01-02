@@ -27,12 +27,13 @@ Each chart is a 1920×1080 PNG saved to `output/`, with its assumptions printed 
 | Chart | Command | File | Sets for itself |
 |---|---|---|---|
 | Sample equity curves | `python run.py --chart equity` | `equity_curves.png` | Nothing |
+| One sample account | `python run.py --chart single` | `single_curve.png` | Shows one path |
 | 45%, 50% and 55% win rate | `python run.py --chart winrate` | `win_rate.png` | Model, win rate, win and loss of 1R |
 | $200 vs $400 risk | `python run.py --chart risk` | `risk.png` | Risk |
 | Independent vs Markov | `python run.py --chart markov` | `independent_vs_markov.png` | Model and win rate (55%) |
 | Losing streaks | `python run.py --chart streaks` | `losing_streaks.png` | Ignores account rules and trade sizes |
 
-`python run.py --chart all` saves all five.
+`python run.py --chart all` saves all six.
 
 
 
