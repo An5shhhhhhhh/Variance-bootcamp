@@ -19,8 +19,8 @@ FIXED_BY_CHART = {
 }
 
 DEFAULTS = {
-    "model": "independent", "win_rate": 0.5, "avg_win": 1.0, "avg_loss": 1.0,
-    "risk": 200.0, "target": 3000.0, "drawdown": 2000.0, "max_trades": None,
+    "model": "independent", "win_rate": 0.55, "avg_win": 1.0, "avg_loss": 1.0,
+    "risk": 400.0, "target": 3000.0, "drawdown": 2000.0, "max_trades": None,
     "streak_trades": 100,
 }
 
