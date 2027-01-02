@@ -38,11 +38,11 @@ SURFACE = "#ffffff"
 TEXT = "#191919"
 MUTED = "#666666"
 GRID = "#e6e6e6"
-BLUE = "#64a0eb"  # pass
-RED = "#f2797a"   # breach
+BLUE = "#276dd4"    # pass
+ORANGE = "#BA4545"  # breach
 GRAY = "#b5b5b5"    # unresolved
 
-OUTCOMES = [(PASS, "Pass", BLUE), (BREACH, "Breach", RED),
+OUTCOMES = [(PASS, "Pass", BLUE), (BREACH, "Breach", ORANGE),
             (UNRESOLVED, "Unresolved", GRAY)]
 
 # 19.2 x 10.8 inches at 100 dpi is 1920 x 1080.
@@ -108,14 +108,14 @@ def equity_chart(model, rules, n_paths, seed, n_curves=40):
     curves, outcomes = sample_curves(model, rules, n_curves, seed)
     with plt.rc_context(STYLE):
         fig, ax = _figure(
-            f"{n_curves} sample accounts, same rules",
+            f"{n_curves} sample accounts with the same rules",
             f"{_describe(model)}, ${rules.risk:,.0f} risk per trade",
             _footer(_account(rules), n_paths, seed))
         fig.subplots_adjust(left=0.09, right=0.84, top=0.79, bottom=0.21)
         colors = {code: color for code, _, color in OUTCOMES}
         for curve, outcome in zip(curves, outcomes):
             color = colors[int(outcome)]
-            ax.plot(range(len(curve)), curve, color=color, linewidth=2, alpha=0.9)
+            ax.plot(range(len(curve)), curve, color=color, linewidth=2, alpha=0.75)
             ax.plot(len(curve) - 1, curve[-1], "o", color=color, markersize=9,
                     markeredgecolor=SURFACE, markeredgewidth=2)
         for level, label in ((rules.target, "Target"), (-rules.drawdown, "Breach")):
@@ -152,7 +152,7 @@ def _outcome_bars(name, title, subtitle, footer, rows):
         for y, (_, result) in enumerate(rows):
             left = 0.0
             for rate, color in ((result.pass_rate, BLUE),
-                                (result.breach_rate, RED),
+                                (result.breach_rate, ORANGE),
                                 (result.unresolved_rate, GRAY)):
                 ax.barh(y, rate, left=left, height=0.56, color=color,
                         edgecolor=SURFACE, linewidth=2)
@@ -183,7 +183,7 @@ def win_rate_chart(rules, n_paths, seed):
              simulate(IndependentModel(p), rules, n_paths, seed))
             for p in (0.45, 0.50, 0.55)]
     return _outcome_bars(
-        "win_rate", "Same rules, three win rates",
+        "win_rate", "Same rules that lead to three win rates",
         f"Independent trades, equal win and loss, ${rules.risk:,.0f} risk per trade",
         _footer(_account(rules), n_paths, seed), rows)
 
