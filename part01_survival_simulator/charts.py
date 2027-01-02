@@ -100,7 +100,7 @@ def _save(fig, name):
 
 def _footer(first, n_paths, seed):
     return [first, f"Synthetic trades, fixed risk, no costs. {n_paths:,} simulated "
-                   f"paths, seed {seed}. Passing here does not mean getting a payout."]
+                   f"path(s), seed {seed}. Passing here does not mean getting a payout."]
 
 
 def equity_chart(model, rules, n_paths, seed, n_curves=40):
@@ -137,6 +137,34 @@ def equity_chart(model, rules, n_paths, seed, n_curves=40):
         fig.text(0.96, 0.835, f"Rates from all {n_paths:,} paths", ha="right",
                  fontsize=20, color=MUTED)
         return _save(fig, "equity_curves")
+
+def one_curve(model, rules, n_paths, seed, n_curves=1):
+    result = simulate(model, rules, n_paths, seed)
+    curves, outcomes = sample_curves(model, rules, n_curves, seed)
+    with plt.rc_context(STYLE):
+        fig, ax = _figure(
+            f"one sample account with the same rules",
+            f"{_describe(model)}, ${rules.risk:,.0f} risk per trade",
+            _footer(_account(rules), n_paths, seed))
+        fig.subplots_adjust(left=0.09, right=0.84, top=0.79, bottom=0.21)
+        colors = {code: color for code, _, color in OUTCOMES}
+        for curve, outcome in zip(curves, outcomes):
+            color = colors[int(outcome)]
+            ax.plot(range(len(curve)), curve, color=color, linewidth=2, alpha=0.75)
+            ax.plot(len(curve) - 1, curve[-1], "o", color=color, markersize=9,
+                    markeredgecolor=SURFACE, markeredgewidth=2)
+        for level, label in ((rules.target, "Target"), (-rules.drawdown, "Breach")):
+            ax.axhline(level, color=TEXT, linewidth=2, linestyle="--")
+            ax.annotate(f"{label}\n{_money(level)}", (1.01, level),
+                        xycoords=("axes fraction", "data"), va="center", fontsize=24)
+        ax.axhline(0, color=MUTED, linewidth=1)
+        ax.set_xlabel("Trade number")
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _money(v)))
+        ax.grid(axis="y", color=GRID)
+        ax.set_xlim(left=0)
+        fig.text(0.96, 0.835, f"Rates from all {n_paths:,} paths", ha="right",
+                 fontsize=20, color=MUTED)
+        return _save(fig, "single_curve")
 
 
 def _money(value):

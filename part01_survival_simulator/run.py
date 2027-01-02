@@ -7,7 +7,7 @@ import charts
 from simulator import IndependentModel, MarkovModel, Rules, simulate
 from stats import streak_distribution
 
-CHARTS = ("equity", "winrate", "risk", "markov", "streaks")
+CHARTS = ("equity", "single", "winrate", "risk", "markov", "streaks")
 
 # Settings a chart sets for itself, so the matching flags have no effect on it.
 FIXED_BY_CHART = {
@@ -15,6 +15,7 @@ FIXED_BY_CHART = {
     "risk": ("risk", "streak_trades"),
     "markov": ("model", "win_rate", "streak_trades"),
     "equity": ("streak_trades",),
+    "single": ("streak_trades",),
     "streaks": ("avg_win", "avg_loss", "risk", "target", "drawdown", "max_trades"),
 }
 
@@ -61,6 +62,8 @@ def parse_args(argv=None):
 
 def make_chart(name, model, rules, args):
     common = (args.paths, args.seed)
+    if name == "single":
+        return charts.one_curve(model, rules, *common)
     if name == "equity":
         return charts.equity_chart(model, rules, *common)
     if name == "winrate":
